@@ -1,0 +1,24 @@
+program    := function*
+function   := "function" IDENT "(" params ")" "returns" IDENT requires? ensures? block
+params     := (IDENT ("," IDENT)*)?
+requires   := "requires" expr
+ensures    := "ensures" expr
+block      := "{" stmt* "}"
+stmt       := assign | if | while | assert | assume | block
+assign     := IDENT "=" expr
+            | IDENT "[" expr "]" "=" expr
+if         := "if" "(" expr ")" block ("else" block)?
+while      := "while" "(" expr ")" block
+assert     := "assert" expr
+assume     := "assume" expr
+expr       := or_expr
+or_expr    := and_expr ("or" and_expr)*
+and_expr   := not_expr ("and" not_expr)*
+not_expr   := "not" not_expr | cmp_expr
+cmp_expr   := add_expr (("==" | "!=" | "<" | "<=" | ">" | ">=") add_expr)?
+add_expr   := mul_expr (("+" | "-") mul_expr)*
+mul_expr   := unary (("**" | "/") unary)*
+unary      := "-" unary | primary
+primary    := INT | "true" | "false" | IDENT
+            | IDENT "[" expr "]"
+            | "(" expr ")"
