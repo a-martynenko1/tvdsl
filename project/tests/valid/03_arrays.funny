@@ -1,0 +1,9 @@
+function main() returns int {
+    var arr = 0; // Выведется как массив из-за использования arr[i]
+    arr[0] = 42;
+    arr[1] = 10;
+    if arr[0] == 42 and arr[1] == 10 {
+        return 1;
+    }
+    return 0;
+}

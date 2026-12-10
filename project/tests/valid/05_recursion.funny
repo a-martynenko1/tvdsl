@@ -1,0 +1,14 @@
+function fact(n: int) returns int {
+    if n <= 1 {
+        return 1;
+    }
+    return n * fact(n - 1);
+}
+
+function main() returns int {
+    var res = fact(5); // 120
+    if res == 120 {
+        return 1;
+    }
+    return 0;
+}

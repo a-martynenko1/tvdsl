@@ -1,0 +1,4 @@
+function bad(a: int) returns int {
+    a = 5; // ОШИБКА: нельзя изменять параметр
+    return a;
+}

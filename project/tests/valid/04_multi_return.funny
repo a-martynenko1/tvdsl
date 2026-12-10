@@ -1,0 +1,11 @@
+function divmod(a: int, b: int) returns (int, int) {
+    return a / b, a - (a / b) * b;
+}
+
+function main() returns int {
+    var q, r = divmod(17, 5); // q=3, r=2
+    if q == 3 and r == 2 {
+        return 1;
+    }
+    return 0;
+}

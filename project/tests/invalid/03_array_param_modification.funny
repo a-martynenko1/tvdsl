@@ -1,0 +1,4 @@
+function bad(arr: array<int>) returns int {
+    arr[0] = 5; // ОШИБКА: нельзя изменять элементы параметра-массива
+    return 0;
+}

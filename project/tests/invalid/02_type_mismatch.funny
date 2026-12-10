@@ -1,0 +1,6 @@
+function main() returns int {
+    var x = 5;
+    var y = true;
+    x = y; // ОШИБКА: нельзя присвоить bool в int
+    return x;
+}
