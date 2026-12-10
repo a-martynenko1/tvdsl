@@ -1,0 +1,1 @@
+function main() returns r: int { r = foo(1); }

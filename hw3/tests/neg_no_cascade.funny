@@ -1,0 +1,5 @@
+function f() returns r: int {
+    var y: int = 1;
+    var z: int = 2;
+    r = y + z;
+}

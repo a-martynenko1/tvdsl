@@ -1,0 +1,2 @@
+function add(x: int, y: int) returns r: int { r = x + y; }
+function main() returns r: int { r = add(1, 2); }

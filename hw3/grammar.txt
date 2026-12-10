@@ -1,0 +1,27 @@
+program        -> function*
+function       -> "function" IDENT "(" params ")" "returns" type block
+params         -> ε | param ("," param)*
+param          -> IDENT ":" type
+type           -> "int" | "bool" | "string" | "array" "<" type ">"
+block          -> "{" stmt* "}"
+stmt           -> "var" IDENT (":" type)? "=" expr ";"
+                | IDENT "=" expr ";"
+                | IDENT "[" expr "]" "=" expr ";"
+                | "if" "(" expr ")" block ("else" block)?
+                | "while" "(" expr ")" block
+                | "return" expr ";"
+                | "requires" expr ";"
+                | "ensures" expr ";"
+                | block
+                | expr ";"
+expr           -> or_expr
+or_expr        -> and_expr ("or" and_expr)*
+and_expr       -> not_expr ("and" not_expr)*
+not_expr       -> "not" not_expr | cmp_expr
+cmp_expr       -> add_expr (("==" | "!=" | "<" | ">" | "<=" | ">=") add_expr)*
+add_expr       -> mul_expr (("+" | "-") mul_expr)*
+mul_expr       -> unary (("*" | "/") unary)*
+unary          -> "-" unary | postfix
+postfix        -> primary ("[" expr "]" | "(" args ")")*
+primary        -> INT | "true" | "false" | IDENT | "(" expr ")"
+args           -> ε | expr ("," expr)*

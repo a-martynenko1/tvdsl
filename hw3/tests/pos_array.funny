@@ -1,0 +1,3 @@
+function get_sum(a: array<int>) returns r: int {
+    r = a[0];
+}
