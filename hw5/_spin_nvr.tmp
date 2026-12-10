@@ -1,0 +1,40 @@
+never safety1 {    /* !([] ((r<=s))) */
+T0_init:
+	do
+	:: atomic { (! (((r<=s)))) -> assert(!(! (((r<=s))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never safety2 {    /* !([] (((s-r)<=2))) */
+T0_init:
+	do
+	:: atomic { (! ((((s-r)<=2)))) -> assert(!(! ((((s-r)<=2))))) }
+	:: (1) -> goto T0_init
+	od;
+accept_all:
+	skip
+}
+never response1 {    /* !([] ((! ((s==3))) || (<> ((r==3))))) */
+T0_init:
+	do
+	:: (! ((! ((s==3)))) && ! (((r==3)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((r==3)))) -> goto accept_S4
+	od;
+}
+never liveness1 {    /* !([] (<> ((r==3)))) */
+T0_init:
+	do
+	:: (! (((r==3)))) -> goto accept_S4
+	:: (1) -> goto T0_init
+	od;
+accept_S4:
+	do
+	:: (! (((r==3)))) -> goto accept_S4
+	od;
+}

@@ -1,0 +1,36 @@
+-- МОДЕЛЬ: Канал с потерями (NuSMV)
+-- Параметры модели:
+-- Отправитель s: [0..3]
+-- Получатель r: [0..3]
+-- Максимальный размер окна: 2 (s - r < 2)
+-- Флаг потери: loss (boolean)
+
+MODULE main
+VAR
+    s : 0..3;
+    r : 0..3;
+    loss : boolean;
+
+ASSIGN
+    init(s) := 0;
+    init(r) := 0;
+    init(loss) := FALSE;
+
+    next(s) := case
+        (s < 3) & ((s - r) < 2) : s + 1;
+        TRUE                    : s;
+    esac;
+
+    next(r) := case
+        (s > r) & loss : r + 1;
+        TRUE           : r;
+    esac;
+
+    next(loss) := {TRUE, FALSE};
+
+LTLSPEC G (r <= s)
+LTLSPEC G ((s - r) <= 2)
+LTLSPEC G ((s = 3) -> F (r = 3))
+LTLSPEC G F (r = 3)
+CTLSPEC AG (r <= s)
+CTLSPEC EF (r = 3)
