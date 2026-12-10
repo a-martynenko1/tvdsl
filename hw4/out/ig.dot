@@ -1,0 +1,12 @@
+graph IG {
+  n0 [label="x"];
+  n1 [label="t3"];
+  n2 [label="t4"];
+  n3 [label="r"];
+  n4 [label="t5"];
+  n0 -- n1;
+  n0 -- n2;
+  n0 -- n3;
+  n1 -- n2;
+  n3 -- n4;
+}
